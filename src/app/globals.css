@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/*
+ * Theme variables. The journey section scrubs these on <html> (see
+ * ScrollTheme.tsx) so the whole page eases from paper to charcoal and
+ * back. Anything that should follow the theme uses these vars.
+ */
+:root {
+  --bg: #fdfdfd;
+  --bg-warm: #f8f7f5;
+  --ink: #0a0909;
+  --muted: #707070;
+  --line: #e8e8e8;
+  --ghost: #f1f0ee;
+  --charcoal: #171717;
+  --paper: #f8f8f8;
+  --accent: #9c6455;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --nav-h: 4.5rem;
+  color-scheme: light;
+}
+
+/* A permanently dark island (the journey section). */
+[data-theme="dark"] {
+  --bg: #171717;
+  --bg-warm: #1d1c1b;
+  --ink: #f8f8f8;
+  --muted: #a3a3a3;
+  --line: #2e2e2e;
+  --ghost: #1f1f1f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-warm: var(--bg-warm);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ghost: var(--ghost);
+  --color-charcoal: var(--charcoal);
+  --color-paper: var(--paper);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ease-out-expo: var(--ease-out);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--ink);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  img {
+    user-select: none;
+  }
+  /* Scrollbar in palette */
+  html {
+    scrollbar-color: color-mix(in srgb, var(--ink) 35%, transparent) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 112rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Small uppercase metadata voice. */
+  .meta {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .display-xl {
+    font-size: clamp(3.25rem, 9.6vw, 11rem);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    font-weight: 700;
+  }
+  .display-lg {
+    font-size: clamp(2.75rem, 6.4vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .display-md {
+    font-size: clamp(2rem, 4vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  /* Outlined letterforms for the hero name. */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: clamp(1px, 0.14vw, 2.25px) var(--ink);
+  }
+
+  /*
+   * Underline that draws in from the left on hover / focus.
+   * Usage: <a class="link-underline">…</a>
+   */
+  .link-underline {
+    position: relative;
+    text-decoration: none;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.2em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms var(--ease-out);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after,
+  .link-underline[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Arrow nudge used by links and cards: wrap an icon in .arrow */
+  .group .arrow,
+  .arrow-host .arrow {
+    transition: transform 350ms var(--ease-out);
+  }
+  .group:hover .arrow-ne,
+  .group:focus-visible .arrow-ne {
+    transform: translate(3px, -3px);
+  }
+  .group:hover .arrow-e,
+  .group:focus-visible .arrow-e {
+    transform: translateX(4px);
+  }
+  .group:hover .arrow-s,
+  .group:focus-visible .arrow-s {
+    transform: translateY(3px);
+  }
+}
+
+/* Prose for case-study paragraphs */
+.prose-body {
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--ink) 78%, var(--bg));
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-cue-line {
+  animation: scroll-cue 2.4s var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
