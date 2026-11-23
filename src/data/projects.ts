@@ -27,9 +27,27 @@ export type Project = {
   decisions?: string[];
   challenges?: string[];
   outcome?: string;
+  /** Optional reflection: only shown when you write it. */
+  lessons?: string;
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
+  /**
+   * Optional guided walkthrough (homepage + case study). Each beat can
+   * point the focus frame at a region of `thumbnail`, in percent:
+   * { x, y, w, h } from the image's top-left. Leave `focus` out to show
+   * the whole image.
+   */
+  walkthrough?: WalkthroughBeat[];
+};
+
+export type FocusRegion = { x: number; y: number; w: number; h: number };
+export type WalkthroughBeat = {
+  label: string;
+  title: string;
+  body: string;
+  focus?: FocusRegion;
+  annotation?: string;
 };
 
 export const projects: Project[] = [
@@ -62,6 +80,25 @@ export const projects: Project[] = [
     ],
     outcome:
       "A fast, accessible and responsive portfolio that's ready to grow as I add projects and creative work.",
+    walkthrough: [
+      {
+        label: "The idea",
+        title: "One home for code and creative work.",
+        body: "My interests sit between code and creative work, and a template site flattens that. I wanted one place that holds both and that I can update without touching component code.",
+      },
+      {
+        label: "The process",
+        title: "Type and portrait, never in each other's way.",
+        body: "The name is sized to its container so it spans the page at any width, and the portrait sits on its own row beneath it. Getting that layering right from phone to wide desktop was the main challenge.",
+        focus: { x: 3, y: 9, w: 94, h: 18 },
+        annotation: "Name sized to the container",
+      },
+      {
+        label: "The result",
+        title: "A fast, static site that's ready to grow.",
+        body: "Every page is prerendered, motion turns off for visitors who ask for less of it, and new projects or creative work go into small data files.",
+      },
+    ],
     featured: true,
   },
   {

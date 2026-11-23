@@ -1,18 +1,18 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { EASE_OUT, cn } from "@/lib/utils";
 
 type Props = {
   lines: readonly string[];
   as?: "h1" | "h2" | "h3";
   className?: string;
-  /** Class applied to every line (e.g. muted second line). */
-  lineClassName?: (index: number) => string | undefined;
+  /** Style for every line after the first: muted grey or outlined. */
+  secondary?: "muted" | "outline";
   delay?: number;
   /** Animate on mount instead of on scroll-into-view. */
   immediate?: boolean;
+  id?: string;
 };
 
 /**
@@ -23,21 +23,21 @@ export function AnimatedHeading({
   lines,
   as = "h2",
   className,
-  lineClassName,
+  secondary,
   delay = 0,
   immediate = false,
+  id,
 }: Props) {
-  const reduced = useReducedMotion();
   const Tag = as;
   const trigger = immediate
     ? { animate: "show" as const }
     : { whileInView: "show" as const, viewport: { once: true, margin: "0px 0px -10% 0px" } };
 
   return (
-    <Tag className={className}>
+    <Tag id={id} className={className}>
       <motion.span
         className="block"
-        initial={reduced ? false : "hidden"}
+        initial="hidden"
         {...trigger}
         transition={{ staggerChildren: 0.09, delayChildren: delay }}
       >
@@ -45,7 +45,7 @@ export function AnimatedHeading({
           <span key={i} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
             <motion.span
               data-reveal
-              className={cn("block", lineClassName?.(i))}
+              className={cn("block", i > 0 && secondary && (secondary === "muted" ? "text-muted" : "text-outline"))}
               variants={{
                 hidden: { y: "105%" },
                 show: { y: "0%", transition: { duration: 0.9, ease: EASE_OUT } },

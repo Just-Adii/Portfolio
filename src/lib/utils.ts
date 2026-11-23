@@ -47,10 +47,19 @@ export function getSocialLinks(): SocialLink[] {
     });
 }
 
-/** Where the primary "let's talk" CTAs should point. */
+/**
+ * Where the primary "let's talk" CTAs should point: email first, then
+ * LinkedIn, then Instagram. Returns null when nothing is configured.
+ */
+export function getDirectContactHref(): string | null {
+  const { email, linkedin, instagram } = siteConfig.socials;
+  if (email.trim()) return `mailto:${email.trim()}`;
+  return linkedin.trim() || instagram.trim() || null;
+}
+
+/** Same as above, falling back to the /contact page. */
 export function getContactHref() {
-  const email = siteConfig.socials.email.trim();
-  return email ? `mailto:${email}` : "/contact";
+  return getDirectContactHref() ?? "/contact";
 }
 
 export function getSiteUrl() {

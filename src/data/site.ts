@@ -31,14 +31,17 @@ export const siteConfig = {
       "Portfolio of Aditya Prakash, a Computer Science Engineering student at SASTRA Deemed University exploring software development, creative technology, and digital experiences.",
   },
 
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    // On Vercel this is filled in automatically with your production domain.
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ""),
 
   /** Shown as a small status line in the hero and contact sections. */
   availability: "Open to collaborations",
 
   socials: {
-    instagram: "", // e.g. "https://instagram.com/yourhandle"
-    linkedin: "", // e.g. "https://www.linkedin.com/in/yourname"
+    instagram: "https://www.instagram.com/adii0426/",
+    linkedin: "https://www.linkedin.com/in/aditya-prakash-222b37378/",
     github: "", // e.g. "https://github.com/yourname"  (hidden everywhere until set)
     email: "", // e.g. "you@example.com"
   },

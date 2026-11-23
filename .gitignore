@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Added by code-review-graph
 .code-review-graph/
+
+# Snapshot for sharing with other AI tools (regenerate any time)
+/gpt-share/

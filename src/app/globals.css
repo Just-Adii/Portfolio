@@ -130,6 +130,8 @@
 
   /* Outlined letterforms for the hero name. */
   .text-outline {
+    font-family: var(--font-geist-outline), var(--font-geist-sans), sans-serif;
+    font-weight: 700;
     color: transparent;
     -webkit-text-stroke: clamp(1px, 0.14vw, 2.25px) var(--ink);
   }
@@ -212,6 +214,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Entrance/reveal animations never hide content for these visitors. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   *,
   *::before,
   *::after {

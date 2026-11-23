@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Tooling folders that are not part of the site:
+    ".agents/**",
+    ".claude/**",
+    ".code-review-graph/**",
+    "references/**",
+    "picture/**",
   ]),
 ]);
 
