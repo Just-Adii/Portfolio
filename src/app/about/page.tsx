@@ -1,9 +1,13 @@
-import { AboutIntro } from "@/components/about/AboutIntro";
-import { CurrentlyExploring, WhatIDo } from "@/components/about/Interests";
-import { Education, Skills } from "@/components/about/Skills";
-import { VisualJournal } from "@/components/journal/VisualJournal";
-import { ClosingCTA } from "@/components/layout/ClosingCTA";
+import { Afterimage } from "@/components/about/fullstop/Afterimage";
+import { BeneathTheSurface } from "@/components/about/fullstop/BeneathTheSurface";
+import { Ending } from "@/components/about/fullstop/Ending";
+import { NavTone } from "@/components/about/fullstop/NavTone";
+import { OneField } from "@/components/about/fullstop/OneField";
+import { OpeningSequence } from "@/components/about/fullstop/OpeningSequence";
+import { Reflection } from "@/components/about/fullstop/Reflection";
+import { WhereIAm } from "@/components/about/fullstop/WhereIAm";
 import { pageMetadata } from "@/lib/seo";
+import "@/components/about/fullstop/about.css";
 
 export const metadata = pageMetadata(
   "About",
@@ -11,16 +15,22 @@ export const metadata = pageMetadata(
   "/about",
 );
 
+/**
+ * THE FULL STOP. A sentence ends in one; this page goes through it. One dot
+ * is in turn an opening, a hole, a lens, a field, a fixation point and an
+ * ending that won't settle. Wording and media: src/data/about.ts.
+ */
 export default function AboutPage() {
   return (
     <>
-      <AboutIntro />
-      <WhatIDo />
-      <Skills />
-      <CurrentlyExploring />
-      <Education />
-      <VisualJournal index="F" detailed showLink={false} />
-      <ClosingCTA line="Curious about something I'm working on?" />
+      <NavTone />
+      <OpeningSequence />
+      <BeneathTheSurface />
+      <OneField />
+      <Afterimage />
+      <Reflection />
+      <WhereIAm />
+      <Ending />
     </>
   );
 }

@@ -1,0 +1,251 @@
+/*
+ * Styles for /about only. Everything is prefixed fs- ("full stop") so
+ * nothing here can reach another page.
+ */
+
+/* ── Opening and versions ─────────────────────────────────────────── */
+
+.fs-opening {
+  /* The giant full stop: centre and radius, in viewport units. */
+  --disc-x: 62vw;
+  --disc-y: 60svh;
+  --disc-r: min(43vw, 26svh);
+  /* The first version, placed so its headline sits inside the disc. */
+  --first-w: calc(var(--disc-r) * 2.08);
+  --first-ratio: 1.6795;
+  --first-hx: 0.41;
+  --first-hy: 0.394;
+  position: relative;
+}
+@media (min-width: 48rem) {
+  .fs-opening {
+    --disc-x: 75.5vw;
+    --disc-y: 62svh;
+    --disc-r: min(21.5vw, 34svh);
+    --first-w: calc(var(--disc-r) * 1.86);
+    --first-ratio: 1.1043;
+    --first-hx: 0.505;
+    --first-hy: 0.433;
+  }
+}
+
+/* Upright tablets: room for a bigger full stop. */
+@media (min-width: 48rem) and (max-aspect-ratio: 1/1) {
+  .fs-opening {
+    --disc-x: 57vw;
+    --disc-y: 58svh;
+    --disc-r: min(39vw, 30svh);
+  }
+}
+
+.fs-stage {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fdfdfd;
+  color: #0a0909;
+}
+.fs-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.fs-first {
+  background: #020202;
+  color: #fdfdfd;
+  clip-path: circle(var(--disc-r) at var(--disc-x) var(--disc-y));
+}
+.fs-first-img {
+  position: absolute;
+  width: var(--first-w);
+  left: calc(var(--disc-x) - var(--first-w) * var(--first-hx));
+  top: calc(var(--disc-y) - var(--first-w) * var(--first-ratio) * var(--first-hy));
+  transform-origin: 0 0;
+}
+.fs-first-img img,
+.fs-second-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+.fs-disc {
+  position: absolute;
+  left: calc(var(--disc-x) - var(--disc-r));
+  top: calc(var(--disc-y) - var(--disc-r));
+  width: calc(var(--disc-r) * 2);
+  height: calc(var(--disc-r) * 2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.fs-second {
+  background: #fdfdfd;
+  color: #0a0909;
+  clip-path: circle(0px at 50% 50%);
+}
+/* Just the headline and what follows it. */
+.fs-first-img {
+  clip-path: inset(27% 0 0 0);
+}
+.fs-second-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: 0 0;
+}
+.fs-last {
+  background: #171717;
+  color: #f8f8f8;
+  clip-path: circle(0px at 50% 50%);
+}
+
+/* White with difference: black on paper, white wherever it crosses the disc. */
+.fs-heading {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--nav-h) + clamp(2rem, 6svh, 4rem));
+  margin: 0;
+  font-size: clamp(2.5rem, 12.6vw, 6rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+@media (min-width: 48rem) {
+  .fs-heading {
+    font-size: min(11.9vw, 21svh);
+    top: calc(var(--nav-h) + clamp(0.75rem, 4.2svh, 3.5rem));
+  }
+}
+
+.fs-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 9rem var(--gutter) clamp(1.75rem, 5svh, 3rem);
+}
+.fs-first .fs-caption {
+  background: linear-gradient(to top, #020202 72%, transparent);
+}
+.fs-second .fs-caption {
+  background: linear-gradient(to top, #fdfdfd 66%, transparent);
+}
+
+/* Without the scroll sequence the two versions follow as ordinary figures. */
+.fs-seq {
+  display: none;
+}
+.fs-static {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 36rem),
+  (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) and (orientation: portrait) {
+  .fs-opening[data-ready] {
+    height: 430svh;
+  }
+  .fs-opening[data-ready] .fs-stage {
+    position: sticky;
+    top: 0;
+  }
+  .fs-opening[data-ready] .fs-seq {
+    display: block;
+  }
+  .fs-opening[data-ready] + .fs-static {
+    display: none;
+  }
+}
+
+/* ── Beneath the surface ──────────────────────────────────────────── */
+
+.fs-plate {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: #fdfdfd;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.fs-under {
+  position: absolute;
+  inset: 0;
+  background: #0a0909;
+  clip-path: circle(calc(var(--lens-r) * 1cqw) at calc(var(--lens-x) * 1%) calc(var(--lens-y) * 1%));
+}
+.fs-under img {
+  opacity: 0.42;
+}
+.fs-ring {
+  position: absolute;
+  left: calc(var(--lens-x) * 1%);
+  top: calc(var(--lens-y) * 1%);
+  width: calc(var(--lens-r) * 2cqw);
+  height: calc(var(--lens-r) * 2cqw);
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.5px solid #c08a7b;
+  pointer-events: none;
+}
+
+/* ── Where I am now: full stops that open ─────────────────────────── */
+
+.fs-stop {
+  position: relative;
+  display: inline-block;
+  width: 0.36em;
+  height: 0.36em;
+  margin-inline: 0.12em 0.1em;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  transition: scale 250ms var(--ease-out), background-color 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+}
+/* A comfortable target around a small dot. */
+.fs-stop::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  translate: -50% -50%;
+}
+.fs-stop:hover {
+  scale: 1.25;
+}
+.fs-stop[aria-expanded="true"] {
+  scale: 0.6;
+  background: transparent;
+  box-shadow: inset 0 0 0 0.09em var(--accent);
+}
+.fs-more[data-open="false"] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fs-more[data-open="true"] {
+    animation: fs-appear 600ms var(--ease-out) both;
+  }
+}
+@keyframes fs-appear {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+/* ── Ending ───────────────────────────────────────────────────────── */
+
+.fs-ending-heading {
+  font-size: clamp(2.5rem, 12.2vw, 6rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+@media (min-width: 48rem) {
+  .fs-ending-heading {
+    font-size: min(11.4vw, 21svh);
+  }
+}
